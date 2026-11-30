@@ -4,8 +4,8 @@
 
 TruchetBoard::TruchetBoard(int columns, int rows, Color first, Color second, int margin)
     : columns_(columns), rows_(rows), margin_(margin), first_(first), second_(second) {
-    if (columns < 1 || rows < 1 || columns > 16384 || rows > 16384) {
-        throw std::invalid_argument("Число клеток по каждой оси должно быть в диапазоне 1..16384.");
+    if (columns < 1 || rows < 1) {
+        throw std::invalid_argument("Число клеток по каждой оси должно быть положительным.");
     }
 }
 

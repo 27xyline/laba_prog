@@ -69,21 +69,15 @@ Image::Image(int width, int height, Color background) {
 int Image::width() const { return width_; }
 int Image::height() const { return height_; }
 
-Color& Image::at(int x, int y) {
+std::size_t Image::index(int x, int y) const {
     if (x < 0 || y < 0 || x >= width_ || y >= height_) {
         throw std::out_of_range("Координаты пикселя находятся за пределами холста.");
     }
-    return pixels_[static_cast<std::size_t>(y) * static_cast<std::size_t>(width_) +
-                   static_cast<std::size_t>(x)];
+    return y * width_ + x;
 }
 
-const Color& Image::at(int x, int y) const {
-    if (x < 0 || y < 0 || x >= width_ || y >= height_) {
-        throw std::out_of_range("Координаты пикселя находятся за пределами холста.");
-    }
-    return pixels_[static_cast<std::size_t>(y) * static_cast<std::size_t>(width_) +
-                   static_cast<std::size_t>(x)];
-}
+Color& Image::at(int x, int y) { return pixels_[index(x, y)]; }
+const Color& Image::at(int x, int y) const { return pixels_[index(x, y)]; }
 
 Color* Image::data() { return pixels_.data(); }
 const Color* Image::data() const { return pixels_.data(); }

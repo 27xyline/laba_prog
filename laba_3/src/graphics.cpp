@@ -58,7 +58,8 @@ void Canvas::plot(int x, int y, float coverage) {
     if (x < 0 || y < 0 || x >= image_.width() || y >= image_.height()) return;
     Color source = pen_;
     source.a *= std::clamp(coverage, 0.0f, 1.0f);
-    image_.at(x, y) = image_.at(x, y).blend(source);
+    Color& pixel = image_.at(x, y);
+    pixel = pixel.blend(source);
 }
 
 void Canvas::lineWu(Point start, Point end) {
@@ -229,13 +230,12 @@ NestedSquares::NestedSquares(int cx, int cy, int size, int count, int step,
 }
 
 void NestedSquares::draw(Canvas& canvas) const {
-    for (int i = 0; i < count_; ++i) {
-        const long long size = static_cast<long long>(size_) - 2LL * i * step_;
-        if (size <= 0) break;
+    int size = size_;
+    for (int i = 0; i < count_ && size > 0; ++i) {
         const float t = count_ > 1 ? static_cast<float>(i) / (count_ - 1) : 0.0f;
         const Color color = first_.lerp(last_, t);
-        Rectangle(cx_, cy_, static_cast<int>(size), static_cast<int>(size),
-                  color, color, 1, false).draw(canvas);
+        Rectangle(cx_, cy_, size, size, color, color, 1, false).draw(canvas);
+        size -= 2 * step_;
     }
 }
 
@@ -273,14 +273,14 @@ void FloodFill::apply(Image& image, int x, int y, Color replacement, double tole
         throw std::invalid_argument("Допуск цвета должен быть неотрицательным конечным числом.");
     }
     const Color target = image.at(x, y);
-    const std::size_t width = static_cast<std::size_t>(image.width());
-    std::vector<unsigned char> visited(width * static_cast<std::size_t>(image.height()), 0);
+    const int width = image.width();
+    std::vector<bool> visited(width * image.height(), false);
     std::queue<std::pair<int, int>> pending;
     auto add = [&](int px, int py) {
         if (px < 0 || py < 0 || px >= image.width() || py >= image.height()) return;
-        const std::size_t index = static_cast<std::size_t>(py) * width + static_cast<std::size_t>(px);
+        const int index = py * width + px;
         if (!visited[index]) {
-            visited[index] = 1;
+            visited[index] = true;
             pending.emplace(px, py);
         }
     };

@@ -33,6 +33,7 @@ public:
     void resize(int width, int height, Color background = {});
 
 private:
+    std::size_t index(int x, int y) const;
     int width_ = 0;
     int height_ = 0;
     std::vector<Color> pixels_;
