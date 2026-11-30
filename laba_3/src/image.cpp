@@ -4,14 +4,13 @@
 #include <cmath>
 #include <ostream>
 #include <stdexcept>
-#include <string>
 
 namespace {
 constexpr std::size_t maxPixels = 16'000'000;
 constexpr int maxDimension = 16'384;
 
-std::uint8_t toByte(float value) {
-    return static_cast<std::uint8_t>(std::lround(std::clamp(value, 0.0f, 1.0f) * 255.0f));
+int toByte(float value) {
+    return static_cast<int>(std::lround(std::clamp(value, 0.0f, 1.0f) * 255.0f));
 }
 
 std::size_t pixelCount(int width, int height) {
@@ -22,37 +21,6 @@ std::size_t pixelCount(int width, int height) {
     return static_cast<std::size_t>(width) * static_cast<std::size_t>(height);
 }
 
-class TokenWriter {
-public:
-    explicit TokenWriter(std::ostream& output) : output_(output) {}
-
-    void put(int value) {
-        const std::string token = std::to_string(value);
-        if (length_ != 0 && length_ + 1 + token.size() > 70) {
-            output_ << '\n';
-            length_ = 0;
-        }
-        if (length_ != 0) {
-            output_ << ' ';
-            ++length_;
-        }
-        output_ << token;
-        length_ += token.size();
-    }
-
-    void finish() {
-        if (length_ != 0) {
-            output_ << '\n';
-        }
-        if (!output_) {
-            throw std::runtime_error("Не удалось записать изображение.");
-        }
-    }
-
-private:
-    std::ostream& output_;
-    std::size_t length_ = 0;
-};
 }
 
 Color Color::fromBytes(int red, int green, int blue, int alpha) {
@@ -133,25 +101,21 @@ void Image::resize(int width, int height, Color background) {
 
 void P2Exporter::write(const Image& image, std::ostream& output) const {
     output << "P2\n" << image.width() << ' ' << image.height() << "\n255\n";
-    TokenWriter writer(output);
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
-            writer.put(image.at(x, y).grayscale());
+            output << static_cast<int>(image.at(x, y).grayscale()) << '\n';
         }
     }
-    writer.finish();
+    if (!output) throw std::runtime_error("Не удалось записать изображение.");
 }
 
 void P3Exporter::write(const Image& image, std::ostream& output) const {
     output << "P3\n" << image.width() << ' ' << image.height() << "\n255\n";
-    TokenWriter writer(output);
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
             const Color& color = image.at(x, y);
-            writer.put(toByte(color.r));
-            writer.put(toByte(color.g));
-            writer.put(toByte(color.b));
+            output << toByte(color.r) << ' ' << toByte(color.g) << ' ' << toByte(color.b) << '\n';
         }
     }
-    writer.finish();
+    if (!output) throw std::runtime_error("Не удалось записать изображение.");
 }

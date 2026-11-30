@@ -18,31 +18,41 @@ std::string readLine(const std::string& prompt) {
     return line;
 }
 
-template<typename... Args>
-void readValues(const std::string& prompt, Args&... args) {
-    std::istringstream input(readLine(prompt));
-    const bool valid = (... && static_cast<bool>(input >> args));
-    input >> std::ws;
-    if (!valid || !input.eof()) {
+void checkInput(std::istream& input) {
+    char extra;
+    if (!input || input >> extra) {
         throw std::invalid_argument("Введите указанное количество чисел через пробел.");
     }
 }
 
+int readInt(const std::string& prompt) {
+    std::istringstream input(readLine(prompt));
+    int value;
+    checkInput(input >> value);
+    return value;
+}
+
+void readPair(const std::string& prompt, int& first, int& second) {
+    std::istringstream input(readLine(prompt));
+    checkInput(input >> first >> second);
+}
+
 Color readColor(const std::string& prompt) {
     int r, g, b;
-    readValues(prompt, r, g, b);
+    std::istringstream input(readLine(prompt));
+    checkInput(input >> r >> g >> b);
     return Color::fromBytes(r, g, b);
 }
 
 Point readPoint(const std::string& prompt) {
     Point point{};
-    readValues(prompt, point.x, point.y);
+    std::istringstream input(readLine(prompt));
+    checkInput(input >> point.x >> point.y);
     return point;
 }
 
 int readChoice(const std::string& prompt, int min, int max) {
-    int value;
-    readValues(prompt, value);
+    const int value = readInt(prompt);
     if (value < min || value > max) {
         throw std::invalid_argument("Выбран недопустимый пункт.");
     }
@@ -50,20 +60,21 @@ int readChoice(const std::string& prompt, int min, int max) {
 }
 
 std::unique_ptr<IShape> readRectangle() {
-    int x, y, width, height, thickness;
-    readValues("Центр (x y): ", x, y);
-    readValues("Ширина и высота: ", width, height);
+    int x, y, width, height;
+    readPair("Центр (x y): ", x, y);
+    readPair("Ширина и высота: ", width, height);
     const Color border = readColor("Цвет контура RGB (0..255): ");
     const bool filled = readChoice("Заливка (1 - да, 0 - нет): ", 0, 1) == 1;
     const Color fill = filled ? readColor("Цвет заливки RGB (0..255): ") : border;
-    readValues("Толщина контура: ", thickness);
+    const int thickness = readInt("Толщина контура: ");
     return std::make_unique<Rectangle>(x, y, width, height, border, fill, thickness, filled);
 }
 
 std::unique_ptr<IShape> readSquares() {
     int x, y, size, count, step;
-    readValues("Центр (x y): ", x, y);
-    readValues("Начальная сторона, количество, шаг уменьшения: ", size, count, step);
+    readPair("Центр (x y): ", x, y);
+    std::istringstream input(readLine("Начальная сторона, количество, шаг уменьшения: "));
+    checkInput(input >> size >> count >> step);
     const Color first = readColor("Начальный цвет RGB (0..255): ");
     const Color last = readColor("Конечный цвет RGB (0..255): ");
     return std::make_unique<NestedSquares>(x, y, size, count, step, first, last);
@@ -74,7 +85,7 @@ std::unique_ptr<IShape> readSegment() {
     const Point end = readPoint("Конец отрезка (x y): ");
     const int algorithm = readChoice("Алгоритм (1 - Ву, 2 - Брезенхем): ", 1, 2);
     int thickness = 1;
-    if (algorithm == 2) readValues("Толщина линии: ", thickness);
+    if (algorithm == 2) thickness = readInt("Толщина линии: ");
     const Color color = readColor("Цвет линии RGB (0..255): ");
     return std::make_unique<LineSegment>(start, end, color,
         algorithm == 1 ? LineSegment::Algorithm::Wu : LineSegment::Algorithm::Bresenham, thickness);
@@ -88,17 +99,17 @@ std::unique_ptr<IShape> readPolygon() {
         vertices.push_back(readPoint("Вершина " + std::to_string(i + 1) + " (x y): "));
     }
     const Color color = readColor("Цвет контура RGB (0..255): ");
-    int thickness;
-    readValues("Толщина контура: ", thickness);
+    const int thickness = readInt("Толщина контура: ");
     return std::make_unique<Polygon>(std::move(vertices), color, thickness);
 }
 
 std::unique_ptr<IShape> readBoard() {
     int columns, rows;
-    readValues("Количество клеток по X и Y: ", columns, rows);
+    readPair("Количество клеток по X и Y: ", columns, rows);
+    const int margin = readInt("Отступ от краёв холста в пикселях (0 — без отступа): ");
     const Color first = readColor("Первый цвет RGB (0..255): ");
     const Color second = readColor("Второй цвет RGB (0..255): ");
-    return std::make_unique<TruchetBoard>(columns, rows, first, second);
+    return std::make_unique<TruchetBoard>(columns, rows, first, second, margin);
 }
 
 void save(const Image& image) {
@@ -139,16 +150,17 @@ int main() {
             if (choice == 0) break;
             if (choice == 1) {
                 int width, height;
-                readValues("Ширина и высота холста: ", width, height);
+                readPair("Ширина и высота холста: ", width, height);
                 const Color background = readColor("Цвет фона RGB (0..255): ");
                 image.resize(width, height, background);
                 std::cout << "Холст создан.\n";
             } else if (choice == 6) {
                 int x, y;
                 double tolerance;
-                readValues("Затравочная точка (x y): ", x, y);
+                readPair("Затравочная точка (x y): ", x, y);
                 const Color replacement = readColor("Цвет заливки RGB (0..255): ");
-                readValues("Допуск RGB (0 - точное совпадение): ", tolerance);
+                std::istringstream input(readLine("Допуск RGB (0 - точное совпадение): "));
+                checkInput(input >> tolerance);
                 FloodFill::apply(image, x, y, replacement, tolerance);
                 std::cout << "Область залита.\n";
             } else if (choice == 8) {
