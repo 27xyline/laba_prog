@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500">
+  <defs>
+    <rect x="0" y="0" width="50" height="50" rx="0" ry="0" id="cell"/>
+  </defs>
+  <g transform="translate(350 30) rotate(45 0 0) scale(1 0.5)">
+    <g fill="#f1e4c9">
+      <use href="#cell" x="0" y="0" transform="rotate(0 25 25)"/>
+      <use href="#cell" x="100" y="0" transform="rotate(0 125 25)"/>
+      <use href="#cell" x="200" y="0" transform="rotate(0 225 25)"/>
+      <use href="#cell" x="300" y="0" transform="rotate(0 325 25)"/>
+      <use href="#cell" x="50" y="50" transform="rotate(0 75 75)"/>
+      <use href="#cell" x="150" y="50" transform="rotate(0 175 75)"/>
+      <use href="#cell" x="250" y="50" transform="rotate(0 275 75)"/>
+      <use href="#cell" x="350" y="50" transform="rotate(0 375 75)"/>
+      <use href="#cell" x="0" y="100" transform="rotate(0 25 125)"/>
+      <use href="#cell" x="100" y="100" transform="rotate(0 125 125)"/>
+      <use href="#cell" x="200" y="100" transform="rotate(0 225 125)"/>
+      <use href="#cell" x="300" y="100" transform="rotate(0 325 125)"/>
+      <use href="#cell" x="50" y="150" transform="rotate(0 75 175)"/>
+      <use href="#cell" x="150" y="150" transform="rotate(0 175 175)"/>
+      <use href="#cell" x="250" y="150" transform="rotate(0 275 175)"/>
+      <use href="#cell" x="350" y="150" transform="rotate(0 375 175)"/>
+      <use href="#cell" x="0" y="200" transform="rotate(0 25 225)"/>
+      <use href="#cell" x="100" y="200" transform="rotate(0 125 225)"/>
+      <use href="#cell" x="200" y="200" transform="rotate(0 225 225)"/>
+      <use href="#cell" x="300" y="200" transform="rotate(0 325 225)"/>
+      <use href="#cell" x="50" y="250" transform="rotate(0 75 275)"/>
+      <use href="#cell" x="150" y="250" transform="rotate(0 175 275)"/>
+      <use href="#cell" x="250" y="250" transform="rotate(0 275 275)"/>
+      <use href="#cell" x="350" y="250" transform="rotate(0 375 275)"/>
+      <use href="#cell" x="0" y="300" transform="rotate(0 25 325)"/>
+      <use href="#cell" x="100" y="300" transform="rotate(0 125 325)"/>
+      <use href="#cell" x="200" y="300" transform="rotate(0 225 325)"/>
+      <use href="#cell" x="300" y="300" transform="rotate(0 325 325)"/>
+      <use href="#cell" x="50" y="350" transform="rotate(0 75 375)"/>
+      <use href="#cell" x="150" y="350" transform="rotate(0 175 375)"/>
+      <use href="#cell" x="250" y="350" transform="rotate(0 275 375)"/>
+      <use href="#cell" x="350" y="350" transform="rotate(0 375 375)"/>
+    </g>
+    <g fill="#704632">
+      <use href="#cell" x="50" y="0" transform="rotate(0 75 25)"/>
+      <use href="#cell" x="150" y="0" transform="rotate(0 175 25)"/>
+      <use href="#cell" x="250" y="0" transform="rotate(0 275 25)"/>
+      <use href="#cell" x="350" y="0" transform="rotate(0 375 25)"/>
+      <use href="#cell" x="0" y="50" transform="rotate(0 25 75)"/>
+      <use href="#cell" x="100" y="50" transform="rotate(0 125 75)"/>
+      <use href="#cell" x="200" y="50" transform="rotate(0 225 75)"/>
+      <use href="#cell" x="300" y="50" transform="rotate(0 325 75)"/>
+      <use href="#cell" x="50" y="100" transform="rotate(0 75 125)"/>
+      <use href="#cell" x="150" y="100" transform="rotate(0 175 125)"/>
+      <use href="#cell" x="250" y="100" transform="rotate(0 275 125)"/>
+      <use href="#cell" x="350" y="100" transform="rotate(0 375 125)"/>
+      <use href="#cell" x="0" y="150" transform="rotate(0 25 175)"/>
+      <use href="#cell" x="100" y="150" transform="rotate(0 125 175)"/>
+      <use href="#cell" x="200" y="150" transform="rotate(0 225 175)"/>
+      <use href="#cell" x="300" y="150" transform="rotate(0 325 175)"/>
+      <use href="#cell" x="50" y="200" transform="rotate(0 75 225)"/>
+      <use href="#cell" x="150" y="200" transform="rotate(0 175 225)"/>
+      <use href="#cell" x="250" y="200" transform="rotate(0 275 225)"/>
+      <use href="#cell" x="350" y="200" transform="rotate(0 375 225)"/>
+      <use href="#cell" x="0" y="250" transform="rotate(0 25 275)"/>
+      <use href="#cell" x="100" y="250" transform="rotate(0 125 275)"/>
+      <use href="#cell" x="200" y="250" transform="rotate(0 225 275)"/>
+      <use href="#cell" x="300" y="250" transform="rotate(0 325 275)"/>
+      <use href="#cell" x="50" y="300" transform="rotate(0 75 325)"/>
+      <use href="#cell" x="150" y="300" transform="rotate(0 175 325)"/>
+      <use href="#cell" x="250" y="300" transform="rotate(0 275 325)"/>
+      <use href="#cell" x="350" y="300" transform="rotate(0 375 325)"/>
+      <use href="#cell" x="0" y="350" transform="rotate(0 25 375)"/>
+      <use href="#cell" x="100" y="350" transform="rotate(0 125 375)"/>
+      <use href="#cell" x="200" y="350" transform="rotate(0 225 375)"/>
+      <use href="#cell" x="300" y="350" transform="rotate(0 325 375)"/>
+    </g>
+  </g>
+</svg>
